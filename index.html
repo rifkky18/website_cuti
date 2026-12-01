@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Cuti Karyawan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div>
+                <h2>Cutiku</h2>
+                <p>Employee System</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="active" onclick="showPage('dashboard')">
+                🏠 Dashboard
+            </a>
+
+            <a href="#" onclick="showPage('karyawan')">
+                👥 Karyawan
+            </a>
+
+            <a href="#" onclick="showPage('pengajuan')">
+                📝 Pengajuan Cuti
+            </a>
+
+            <a href="#" onclick="showPage('riwayat')">
+                📋 Riwayat Cuti
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>© 2026 Cutiku</p>
+        </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Sistem Informasi Pengajuan Cuti Karyawan</p>
+            </div>
+
+            <div class="admin">
+                <div class="avatar">A</div>
+                <div>
+                    <b>Admin</b>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active-page">
+
+            <div class="welcome">
+                <div>
+                    <h2>Selamat Datang 👋</h2>
+                    <p>Kelola pengajuan cuti karyawan dengan mudah.</p>
+                </div>
+
+                <button onclick="showPage('pengajuan')">
+                    + Ajukan Cuti
+                </button>
+            </div>
+
+
+            <!-- STATISTIK -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">👥</div>
+                    <div>
+                        <p>Total Karyawan</p>
+                        <h2 id="totalKaryawan">5</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div>
+                        <p>Menunggu</p>
+                        <h2 id="totalMenunggu">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Disetujui</p>
+                        <h2 id="totalDisetujui">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">✕</div>
+                    <div>
+                        <p>Ditolak</p>
+                        <h2 id="totalDitolak">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- KARYAWAN -->
+            <div class="section-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Daftar Karyawan</h2>
+                        <p>Data karyawan perusahaan</p>
+                    </div>
+
+                    <button class="outline-btn" onclick="showPage('karyawan')">
+                        Lihat Semua
+                    </button>
+                </div>
+
+                <div class="employee-grid">
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">D</div>
+                        <h3>Dhafin</h3>
+                        <p>Staff IT</p>
+                        <span class="status active">Aktif</span>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">R</div>
+                        <h3>Roi</h3>
+                        <p>Staff Marketing</p>
+                        <span class="status active">Aktif</span>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">I</div>
+                        <h3>Iky</h3>
+                        <p>Staff Keuangan</p>
+                        <span class="status active">Aktif</span>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">B</div>
+                        <h3>Bayu</h3>
+                        <p>Staff Operasional</p>
+                        <span class="status active">Aktif</span>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">A</div>
+                        <h3>Arnold</h3>
+                        <p>Staff HRD</p>
+                        <span class="status active">Aktif</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KARYAWAN -->
+        <section id="karyawan" class="page">
+
+            <div class="section-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Data Karyawan</h2>
+                        <p>Daftar seluruh karyawan perusahaan</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Jabatan</th>
+                                <th>Status</th>
+                                <th>Sisa Cuti</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><b>Dhafin</b></td>
+                                <td>Staff IT</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>12 Hari</td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td><b>Roi</b></td>
+                                <td>Staff Marketing</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>10 Hari</td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td><b>Iky</b></td>
+                                <td>Staff Keuangan</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>8 Hari</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td><b>Bayu</b></td>
+                                <td>Staff Operasional</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>14 Hari</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td><b>Arnold</b></td>
+                                <td>Staff HRD</td>
+                                <td><span class="status active">Aktif</span></td>
+                                <td>11 Hari</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENGAJUAN -->
+        <section id="pengajuan" class="page">
+
+            <div class="section-card form-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Pengajuan Cuti</h2>
+                        <p>Silakan isi formulir pengajuan cuti</p>
+                    </div>
+                </div>
+
+
+                <form id="leaveForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Nama Karyawan</label>
+
+                            <select id="nama" required>
+                                <option value="">-- Pilih Karyawan --</option>
+                                <option value="Dhafin">Dhafin</option>
+                                <option value="Roi">Roi</option>
+                                <option value="Iky">Iky</option>
+                                <option value="Bayu">Bayu</option>
+                                <option value="Arnold">Arnold</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Jenis Cuti</label>
+
+                            <select id="jenis" required>
+                                <option value="">-- Pilih Jenis Cuti --</option>
+                                <option value="Cuti Tahunan">Cuti Tahunan</option>
+                                <option value="Cuti Sakit">Cuti Sakit</option>
+                                <option value="Keperluan Pribadi">
+                                    Keperluan Pribadi
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Tanggal Mulai</label>
+                            <input type="date" id="mulai" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tanggal Selesai</label>
+                            <input type="date" id="selesai" required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Alasan Cuti</label>
+
+                        <textarea
+                            id="alasan"
+                            rows="5"
+                            placeholder="Masukkan alasan pengajuan cuti..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <div class="form-actions">
+                        <button type="reset" class="cancel-btn">
+                            Reset
+                        </button>
+
+                        <button type="submit" class="submit-btn">
+                            Ajukan Cuti
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIWAYAT -->
+        <section id="riwayat" class="page">
+
+            <div class="section-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Riwayat Pengajuan Cuti</h2>
+                        <p>Daftar seluruh pengajuan cuti karyawan</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Karyawan</th>
+                                <th>Jenis Cuti</th>
+                                <th>Periode</th>
+                                <th>Alasan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaveTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyMessage" class="empty">
+                    Belum ada pengajuan cuti.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
